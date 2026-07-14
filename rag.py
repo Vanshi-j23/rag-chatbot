@@ -9,7 +9,7 @@ TOP_K = 3  # kitne chunks retrieve karein — tune karke dekho 2 vs 5
 
 class RAGPipeline:
     def __init__(self, groq_api_key):
-        self.embed_model = SentenceTransformer("all-MiniLM-L6-v2")
+        self.embed_model = SentenceTransformer("all-MiniLM-L6-v2", device="cpu")
         self.index = faiss.read_index("vector_index.faiss")
         with open("chunks.pkl", "rb") as f:
             data = pickle.load(f)
