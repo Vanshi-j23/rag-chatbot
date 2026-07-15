@@ -3,6 +3,4 @@ faiss-cpu
 pypdf
 groq
 numpy
-sentence-transformers
---extra-index-url https://download.pytorch.org/whl/cpu
-torch
+fastembed

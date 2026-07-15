@@ -1,7 +1,7 @@
 import faiss
 import pickle
 import numpy as np
-from sentence_transformers import SentenceTransformer
+from fastembed import TextEmbedding
 from groq import Groq
 import os
 
@@ -9,7 +9,7 @@ TOP_K = 3  # kitne chunks retrieve karein — tune karke dekho 2 vs 5
 
 class RAGPipeline:
     def __init__(self, groq_api_key):
-        self.embed_model = SentenceTransformer("all-MiniLM-L6-v2", device="cpu")
+        self.embed_model = TextEmbedding(model_name="sentence-transformers/all-MiniLM-L6-v2")
         self.index = faiss.read_index("vector_index.faiss")
         with open("chunks.pkl", "rb") as f:
             data = pickle.load(f)
@@ -18,7 +18,7 @@ class RAGPipeline:
         self.client = Groq(api_key=groq_api_key)
 
     def retrieve(self, query, top_k=TOP_K):
-        query_embedding = self.embed_model.encode([query]).astype("float32")
+        query_embedding = np.array(list(self.embed_model.embed([query]))).astype("float32")
         distances, indices = self.index.search(query_embedding, top_k)
         retrieved = []
         for idx in indices[0]:

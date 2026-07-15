@@ -1,6 +1,7 @@
 import os
+from pyexpat import model
 from pypdf import PdfReader
-from sentence_transformers import SentenceTransformer
+from fastembed import TextEmbedding
 import faiss
 import numpy as np
 import pickle
@@ -57,8 +58,8 @@ def build_index():
     print(f"Total chunks created: {len(all_chunks)}")
 
     print("Generating embeddings...")
-    model = SentenceTransformer("all-MiniLM-L6-v2")  # small, fast, free
-    embeddings = model.encode(all_chunks, show_progress_bar=True)
+    model = TextEmbedding(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    embeddings = list(model.embed(all_chunks))
     embeddings = np.array(embeddings).astype("float32")
 
     print("Building FAISS index...")
