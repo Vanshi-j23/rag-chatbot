@@ -58,7 +58,7 @@ def build_index():
     print(f"Total chunks created: {len(all_chunks)}")
 
     print("Generating embeddings...")
-    model = TextEmbedding(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    model = TextEmbedding(model_name="BAAI/bge-small-en-v1.5")
     embeddings = list(model.embed(all_chunks))
     embeddings = np.array(embeddings).astype("float32")
 
